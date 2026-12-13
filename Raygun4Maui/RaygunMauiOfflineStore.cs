@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.Text;
 using Mindscape.Raygun4Net;
@@ -35,6 +36,8 @@ public sealed class RaygunMauiOfflineStore : OfflineStoreBase
     // GetAll, Save and Remove are ported from FileSystemCrashReportStore in Mindscape.Raygun4Net.NetCore,
     // which is not part of Mindscape.Raygun4Net.NetCore.Common
 
+    // SimpleJson creates and fills CrashReportStoreEntry with reflection, which the trimmer can't see
+    [DynamicDependency(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor | DynamicallyAccessedMemberTypes.PublicProperties, typeof(CrashReportStoreEntry))]
     public override async Task<List<CrashReportStoreEntry>> GetAll(CancellationToken cancellationToken)
     {
         var errorRecords = new List<CrashReportStoreEntry>();

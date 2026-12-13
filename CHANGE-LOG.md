@@ -16,10 +16,14 @@
 - `RaygunMauiClient` is registered with the service provider as `RaygunClientBase` as well, so packages built on it share the same client
 - **Breaking:** `RaygunMauiOfflineStore` now extends `OfflineStoreBase` directly; `FileSystemCrashReportStore` is part of `Raygun4Net.NetCore` and is no longer available through Raygun4Maui
   - Crash reports saved offline by earlier versions are still found and sent, as the storage location and file format are unchanged
+  - Saved crash reports still load when the app is trimmed with `TrimMode=full` or Native AOT
 - **Breaking:** Raygun4Maui no longer brings in `Raygun4Net.NetCore`; apps that use its types directly must reference `Mindscape.Raygun4Net.NetCore` themselves
 - `Serilog.Sinks.Raygun` users should update to `8.2.0` or later
-  - `8.2.0` resolves `Raygun4Net.NetCore` `11.1.0` next to `Raygun4Net.NetCore.Common` `11.2.6`, which is compatible
+  - `8.2.0` resolves `Raygun4Net.NetCore` `11.1.0` next to `Raygun4Net.NetCore.Common` `11.2.9`, which is compatible
   - Older sinks resolve to `Raygun4Net.NetCore` `8.0.0-pre-1`
+- Version bump to `Raygun4Net.NetCore.Common v11.2.9`
+  - Fixes a hang in `Build()` when a user provider or message builder depends on `ILogger<T>` and the app calls `AddRaygunLogger`
+  - Use `Mindscape.Raygun4Net.Extensions.Logging` `11.2.8` or later, which fixes a hang of the UI thread when `LogCritical` is called and a message builder awaits
 
 ### v3.0.1
 - Fix: #45 - `FileLoadException` when the app uses `Raygun4Net.NetCore` 11.2.2 or later
