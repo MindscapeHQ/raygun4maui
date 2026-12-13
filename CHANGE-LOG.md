@@ -16,7 +16,7 @@
 - `RaygunMauiClient` is registered with the service provider as `RaygunClientBase` as well, so packages built on it share the same client
 - **Breaking:** `RaygunMauiOfflineStore` now extends `OfflineStoreBase` directly; `FileSystemCrashReportStore` is part of `Raygun4Net.NetCore` and is no longer available through Raygun4Maui
   - Crash reports saved offline by earlier versions are still found and sent, as the storage location and file format are unchanged
-  - Saved crash reports still load when the app is trimmed with `TrimMode=full` or Native AOT
+  - `RaygunMauiOfflineStore` keeps `CrashReportStoreEntry` for Native AOT, the same fix as `FileSystemCrashReportStore` in `Raygun4Net.NetCore` `11.2.9`
 - **Breaking:** Raygun4Maui no longer brings in `Raygun4Net.NetCore`; apps that use its types directly must reference `Mindscape.Raygun4Net.NetCore` themselves
 - `Serilog.Sinks.Raygun` users should update to `8.2.0` or later
   - `8.2.0` resolves `Raygun4Net.NetCore` `11.1.0` next to `Raygun4Net.NetCore.Common` `11.2.9`, which is compatible

@@ -41,6 +41,31 @@ builder
 
 The default method uses the configuration service to pull in your configuration and create the Raygun client
 
+## Upgrading from 3.x
+
+Raygun4Maui 4.0.0 has breaking changes. The [change log](CHANGE-LOG.md) lists all of them. To upgrade an app from 3.x:
+
+1. **Move your settings up one level.** Put the settings from the `RaygunSettings` section directly under `Raygun4MauiSettings`, then remove the `RaygunSettings` section. `AddRaygun` throws an `InvalidOperationException` at startup if the old section is still present.
+
+   ```jsonc
+   // 3.x
+   "Raygun4MauiSettings": { "RaygunSettings": { "ApiKey": "..." } }
+
+   // 4.0.0
+   "Raygun4MauiSettings": { "ApiKey": "..." }
+   ```
+
+   In code, `options.RaygunSettings.ApiKey` becomes `options.ApiKey`.
+
+2. **Add the Raygun logger to keep sending `ILogger` logs.** Raygun4Maui no longer sends `ILogger` logs by itself, and nothing warns you if your app relied on this. Add `Mindscape.Raygun4Net.Extensions.Logging` and call `AddRaygunLogger`, as shown in [ILogger logging](#ilogger-logging).
+   - 3.x sent every log entry at `Error` and above. The new logger only sends entries that have an exception, unless you set `OnlyLogExceptions = false`.
+   - Logged exceptions now arrive with their original type and stack trace, so Raygun can group them differently from 3.x.
+   - Remove the `RaygunLoggerConfiguration` section. `AddRaygun` throws an `InvalidOperationException` at startup if it is still present. Its `MinLogLevel` setting becomes the logger's `MinimumLogLevel` option.
+
+3. **Update the Serilog sink.** If you use `Serilog.Sinks.Raygun`, update it to `8.2.0` or later. See [Serilog](#serilog).
+
+4. **Reference `Mindscape.Raygun4Net.NetCore` if you use its types.** Raygun4Maui no longer brings it in. `RaygunMauiClient` now extends `RaygunClientBase`, not the `Raygun4Net.NetCore` `RaygunClient`.
+
 ## Configuration
 
 ### Appsettings 
