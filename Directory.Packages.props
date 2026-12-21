@@ -1,0 +1,18 @@
+<Project>
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Resolves via the workload-supplied $(MauiVersion), as recommended by Microsoft -->
+        <PackageVersion Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.0" />
+        <PackageVersion Include="Mindscape.Raygun4Net.NetCore" Version="11.2.6" />
+        <PackageVersion Include="K4os.Compression.LZ4" Version="1.3.8" />
+        <PackageVersion Include="Serilog.Sinks.Raygun" Version="7.3.0" />
+        <!-- In-repo package: always released in lockstep with Raygun4Maui via $(Version) in Directory.Build.props -->
+        <PackageVersion Include="Raygun4Maui.Platform" Version="$(Version)" />
+    </ItemGroup>
+</Project>
