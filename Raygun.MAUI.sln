@@ -5,6 +5,9 @@ VisualStudioVersion = 17.3.32819.101
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Raygun4Maui", "Raygun4Maui\Raygun4Maui.csproj", "{DFFC7DE6-7DD6-4ADD-B727-7CF90DDC527C}"
 EndProject
+
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Raygun4Maui.Tests", "Raygun4Maui.Tests\Raygun4Maui.Tests.csproj", "{BCA2C78F-7E7D-452F-9430-FB8B21C2B262}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Raygun4Maui.SampleApp", "Raygun4Maui.SampleApp\Raygun4Maui.SampleApp.csproj", "{005156B2-833B-406B-B5FD-F50593C4D28B}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionItems", "SolutionItems", "{F2F79946-9672-4EEE-ADEF-A3A5DB23A752}"
@@ -32,6 +35,10 @@ Global
 		{DFFC7DE6-7DD6-4ADD-B727-7CF90DDC527C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DFFC7DE6-7DD6-4ADD-B727-7CF90DDC527C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DFFC7DE6-7DD6-4ADD-B727-7CF90DDC527C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCA2C78F-7E7D-452F-9430-FB8B21C2B262}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCA2C78F-7E7D-452F-9430-FB8B21C2B262}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCA2C78F-7E7D-452F-9430-FB8B21C2B262}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCA2C78F-7E7D-452F-9430-FB8B21C2B262}.Release|Any CPU.Build.0 = Release|Any CPU
 		{005156B2-833B-406B-B5FD-F50593C4D28B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{005156B2-833B-406B-B5FD-F50593C4D28B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{005156B2-833B-406B-B5FD-F50593C4D28B}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
